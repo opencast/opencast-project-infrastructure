@@ -66,3 +66,23 @@
     name: nginx
     enabled: true
     state: started
+
+- name: Install firewalld
+  ansible.builtin.package:
+    name: firewalld
+
+- name: Start and enable firewalld
+  ansible.builtin.service:
+    name: firewalld
+    enabled: true
+    state: started
+
+- name: Allow HTTP and HTTPS through the firewall
+  ansible.posix.firewalld:
+    service: '{{ item }}'
+    permanent: true
+    immediate: true
+    state: enabled
+  loop:
+    - http
+    - https
