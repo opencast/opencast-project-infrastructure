@@ -8,7 +8,6 @@
     - role: lkiesow.verify_galaxy_versions
 
     - role: nginx
-    - role: elan.opencast_firewalld
     - role: opensearch
     - role: opencast
     - role: lkiesow.dnf_autoupdate
