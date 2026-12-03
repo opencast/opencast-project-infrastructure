@@ -236,15 +236,15 @@ sudo systemctl start opencast.service
 # Initialize the counter
 counter=1
 # This takes a while right now beacuse of https://github.com/opencast/opencast/issues/7755
-# Loop while the counter is less than or equal to 5
-while (( counter <= 10 )); do
-  if [ $(curl -s -o /dev/null -w '%{http_code}' -f --digest -u 'opencast_system_account:CHANGE_ME' -H 'X-Requested-Auth: Digest'  http://localhost/info/me.json) -eq 200 ]; then
+# Check every 10 seconds, give up after 60 attempts (10 minutes)
+while (( counter <= 60 )); do
+  if [ $(curl -s -o /dev/null -w '%{http_code}' -f --digest -u 'opencast_system_account:CHANGE_ME' -H 'X-Requested-Auth: Digest'  http://127.0.0.1:8080/info/me.json) -eq 200 ]; then
     echo "Opencast ready"
     break
   fi
   echo "Opencast not ready"
   ((counter++))
-  sleep 60
+  sleep 10
 done
 
 ./ingest.py
