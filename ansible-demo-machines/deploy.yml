@@ -2,6 +2,33 @@
 - name: Deploy Opencast test server
   hosts: all
   become: true
+
+  pre_tasks:
+
+    # OpenSearch and Opencast's dependencies are installed from the Opencast
+    # package repository, so set it up before any role runs.
+    - name: Install EPEL repository
+      ansible.builtin.package:
+        name: epel-release
+        state: present
+
+    - name: Add Opencast repositories
+      ansible.builtin.yum_repository:
+        file: "opencast{{ item.suffix }}"
+        name: "opencast{{ item.suffix }}-{{ item.arch }}"
+        description: "Opencast {{ opencast_version_major }} RHEL $releasever {{ item.description }} - {{ item.arch }}"
+        baseurl: "https://pkg.opencast.org/rpms/{{ item.kind }}/el/$releasever/oc-{{ opencast_version_major }}/{{ item.arch }}"
+        enabled: true
+        gpgcheck: true
+        gpgkey: "https://pkg.opencast.org/gpgkeys/opencast-{{ opencast_version_major }}-rpm.key"
+      loop:
+        - {kind: release, suffix: '', description: Repository, arch: x86_64}
+        - {kind: release, suffix: '', description: Repository, arch: noarch}
+        - {kind: testing, suffix: -testing, description: Testing Repository, arch: x86_64}
+        - {kind: testing, suffix: -testing, description: Testing Repository, arch: noarch}
+      loop_control:
+        label: "opencast{{ item.suffix }}-{{ item.arch }}"
+
   roles:
 
     # Ensure we use the correct versions of ansible roles

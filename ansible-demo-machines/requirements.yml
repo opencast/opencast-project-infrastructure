@@ -4,8 +4,6 @@ roles:
     version: 1.2.1
   - name: lkiesow.dnf_autoupdate
     version: 3.0.1
-  - name: elan.opencast_repository
-    version: v0.1.0
   - name: elan.opencast_user
     version: v0.1.0
 
