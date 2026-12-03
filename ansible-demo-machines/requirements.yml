@@ -1,5 +1,7 @@
 ---
 roles:
+  - name: lkiesow.verify_galaxy_versions
+    version: 1.2.1
   - name: lkiesow.dnf_autoupdate
     version: 3.0.1
   - name: lkiesow.apt_autoupdate

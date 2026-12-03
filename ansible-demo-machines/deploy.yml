@@ -3,6 +3,10 @@
   hosts: all
   become: true
   roles:
+
+    # Ensure we use the correct versions of ansible roles
+    - role: lkiesow.verify_galaxy_versions
+
     - role: nginx
     - role: elan.opencast_firewalld
       when: ansible_os_family == 'RedHat'
